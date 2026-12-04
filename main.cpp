@@ -2,7 +2,9 @@
 #include <string>
 #include <limits>
 #include <chrono>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <fstream>
 #include <sstream>
 
@@ -319,8 +321,10 @@ void playerMenu(Player& player, PlayerManager& manager) {
 
 int main() {
 
+    #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
+    #endif
     PlayerManager manager;
 
     if (!manager.loadPlayers()) {
